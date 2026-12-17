@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Navidad!</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Música -->
+  <audio id="musica" src="audio/villancico.mp3" loop preload="auto"></audio>
+
+  
+  <div class="resplandor" id="resplandor" aria-hidden="true"></div>
+
+  
+  <div id="bolas" class="bolas" aria-hidden="true">
+    <svg class="svg-defs">
+      <defs>
+        <radialGradient id="gRojo" cx="35%" cy="30%" r="75%">
+          <stop offset="0" stop-color="#ff6b6b"/>
+          <stop offset=".3" stop-color="#e3141f"/>
+          <stop offset=".75" stop-color="#a5000f"/>
+          <stop offset="1" stop-color="#5c0008"/>
+        </radialGradient>
+        <radialGradient id="gBlanco" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".5" stop-color="#f1f1f1"/>
+          <stop offset=".85" stop-color="#d2d2d2"/>
+          <stop offset="1" stop-color="#ababab"/>
+        </radialGradient>
+        <radialGradient id="gSombra" cx="38%" cy="32%" r="75%">
+          <stop offset=".45" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#2a0005" stop-opacity=".55"/>
+        </radialGradient>
+        <linearGradient id="gTapa" x1="0" x2="1">
+          <stop offset="0" stop-color="#9a9a9a"/>
+          <stop offset=".45" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#8a8a8a"/>
+        </linearGradient>
+        <linearGradient id="gLazo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ff4a55"/>
+          <stop offset="1" stop-color="#b3000f"/>
+        </linearGradient>
+        <clipPath id="clipBola"><circle cx="50" cy="74" r="44"/></clipPath>
+        <g id="copoBola" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5"/>
+          <path d="M-2.5-7L0-4.5L2.5-7M-2.5 7L0 4.5L2.5 7M-7.3 0.6L-4-1.2L-4.9-4.6M7.3-0.6L4 1.2L4.9 4.6M-7.3-0.6L-4 1.2L-4.9 4.6M7.3 0.6L4-1.2L4.9-4.6"/>
+        </g>
+      </defs>
+    </svg>
+  </div>
+
+  
+  <main class="escena">
+    
+    <div class="pista" id="pista" aria-live="polite">
+      <span class="pista__texto" id="pistaTexto">¡Descubre la magia!</span>
+      <span class="estrella" id="estrella" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#fff"/></svg>
+      </span>
+    </div>
+
+    <button class="sobre" id="sobre" aria-label="Abrir el sobre">
+      
+      <span class="sobre__atras"></span>
+
+      
+      <span class="sobre__solapa" id="solapa">
+        <svg class="solapa__cara solapa__fuera" viewBox="0 0 562 205" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gFuera" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9e2a22"/>
+              <stop offset="1" stop-color="#8a221c"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,205 L0,190 Q0,172 18,165 L236,22 Q281,-8 326,22 L544,165 Q562,172 562,190 L562,205 Z" fill="url(#gFuera)"/>
+        </svg>
+        <svg class="solapa__cara solapa__dentro" viewBox="0 0 562 205" preserveAspectRatio="none">
+          <path d="M0,205 L0,190 Q0,172 18,165 L236,22 Q281,-8 326,22 L544,165 Q562,172 562,190 L562,205 Z" fill="#750001"/>
+        </svg>
+      </span>
+
+    
+      <span class="sobre__recorte">
+
+        <!-- ===================== CARTA ===================== -->
+        <article class="carta" id="carta">
+          <div class="carta__papel">
+            <img class="carta__lazo" src="img/lazo.png" alt="">
+
+            <!-- !!! TÍTULO EDITABLE !!! -->
+
+            <h1 class="carta__titulo">[ ¡ Feliz ]<br>[ Navidad ! ]</h1>
+
+            <div class="carta__texto">
+
+              <!-- !!! TEXTO EDITABLE !!! -->
+
+              <p>[ Querido/a/s ...: ]</p>
+              <p>¡Feliz Navidad!</p>
+              <p class="espacio">[ Soy ... y te escribo desde ..., donde hace mucho, mucho frío y ... . Hace poco que ... y he querido ... porque... . ]<br>
+              [ Me gustó mucho que me contaras que ... . ]</p>
+              <p class="espacio">[ Quedan pocos días para que llegue la noche del 24 de Diciembre. Esa noche es muy ... , y ... ]</p>
+            </div>
+
+            <img class="carta__guantes" src="gif/guantes-corazon.gif" alt="">
+
+            <!-- !!! TEXTO EDITABLE !!! -->
+
+            <p class="carta__firma">[ Con cariño, ]<br>[ Tu nombre ]</p>
+            <img class="carta__bastones" src="gif/bastones.gif" alt="">
+          </div>
+        </article>
+        <!-- =================== FIN CARTA =================== -->
+
+      </span>
+
+      
+      <img class="sobre__delante" src="img/sobre-delante.png" alt="">
+    </button>
+  </main>
+
+  
+  <div class="capa-carta" id="capaCarta"></div>
+
+  
+  <canvas class="nieve" id="nieve" aria-hidden="true"></canvas>
+
+  
+  <button class="btn-musica" id="btnMusica" aria-label="Silenciar música">🔊</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
